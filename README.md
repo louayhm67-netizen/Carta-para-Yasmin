@@ -12,7 +12,7 @@ font-family:Georgia,serif;
 height:100vh;
 overflow:hidden;
 background:linear-gradient(135deg,#ffb6c1,#ffd1dc,#fff0f5);
-display:flex;
+display:flex;.
 justify-content:center;
 align-items:center;
 }
