@@ -289,4 +289,4 @@ h.style.animationDuration = (Math.random() * 3 + 3) + "s";
 
 document.body.appendChild(h);
 
-set
+set.
