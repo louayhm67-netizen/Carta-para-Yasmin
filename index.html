@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d94f86">
+  <title>Para Yasmin ❤️</title>
+  <style>
+    :root { --rose: #d94f86; --rose-dark: #a92e60; --ink: #4a3039; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255,255,255,.9), transparent 24%),
+        radial-gradient(circle at 82% 78%, rgba(255,255,255,.7), transparent 22%),
+        linear-gradient(135deg, #f7b2c9, #ffdce8 55%, #fff5f8);
+    }
+    .container {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      transition: .6s ease;
+    }
+    .container.hidden { opacity: 0; visibility: hidden; transform: scale(.96); pointer-events: none; }
+    .intro { text-align: center; }
+    .envelope {
+      position: relative;
+      width: min(320px, 78vw);
+      aspect-ratio: 16 / 11;
+      border: 0;
+      border-radius: 14px;
+      background: #e96d9c;
+      cursor: pointer;
+      box-shadow: 0 24px 55px rgba(157,52,94,.25);
+      transition: .25s ease;
+    }
+    .envelope:hover, .envelope:focus-visible {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 30px 65px rgba(157,52,94,.32);
+      outline: 3px solid rgba(255,255,255,.85);
+      outline-offset: 6px;
+    }
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      background: #f28bb1;
+      clip-path: polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+      transition: .8s ease;
+      transform-origin: bottom;
+    }
+    .envelope.open::before { transform: translateY(-75%) scaleY(.5); opacity: 0; }
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      width: 78px;
+      height: 78px;
+      transform: translate(-50%,-50%);
+      border: 5px solid rgba(255,255,255,.55);
+      border-radius: 50%;
+      background: #c9437a;
+      color: white;
+      font-size: 34px;
+      box-shadow: 0 8px 18px rgba(145,38,82,.22);
+      transition: .5s ease;
+    }
+    .envelope.open .seal { transform: translate(-50%,-50%) scale(.2) rotate(20deg); opacity: 0; }
+    .hint { margin: 22px 0 0; color: white; font-weight: bold; text-shadow: 0 2px 12px rgba(157,52,94,.35); }
+    .letter {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      overflow: auto;
+      opacity: 0;
+      visibility: hidden;
+      background: rgba(255,242,247,.55);
+      backdrop-filter: blur(12px);
+      transition: .9s ease;
+    }
+    .letter.show { opacity: 1; visibility: visible; }
+    .card {
+      width: min(820px, 100%);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+      padding: clamp(28px,5vw,54px);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 28px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 25px 70px rgba(132,58,88,.22);
+      animation: rise 1s ease both;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(35px) scale(.98); } to { opacity: 1; transform: none; } }
+    h1 { margin: 0 0 24px; color: var(--rose); text-align: center; font-size: clamp(32px,6vw,48px); }
+    .card p { margin: 0 0 18px; font-size: clamp(17px,2.2vw,19px); line-height: 1.85; }
+    .beginning { color: var(--rose); font-weight: bold; text-align: center; }
+    .counter { margin-top: 22px; padding: 14px; border-radius: 14px; background: #fff1f6; color: var(--rose-dark); font-weight: bold; text-align: center; }
+    .heart { position: fixed; z-index: 1; top: -30px; pointer-events: none; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translate3d(var(--drift),110vh,0) rotate(280deg); opacity: 0; } }
+    .music {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 10;
+      width: 320px;
+      max-width: calc(100vw - 28px);
+      height: 152px;
+      border: 0;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(109,49,74,.18);
+    }
+    @media (max-width: 600px) {
+      .letter { place-items: start center; padding: 10px; }
+      .card { max-height: calc(100vh - 20px); border-radius: 20px; }
+      .music { width: 270px; height: 112px; right: 10px; bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container" id="container">
+    <div class="intro">
+      <button class="envelope" id="envelope" type="button" aria-label="Abrir carta para Yasmin">
+        <span class="seal" aria-hidden="true">💌</span>
+      </button>
+      <p class="hint">Clique para abrir ❤️</p>
+    </div>
+  </main>
+
+  <article class="letter" id="letter" aria-hidden="true">
+    <div class="card">
+      <h1>Para Yasmin ❤️</h1>
+      <p>Meu amor,</p>
+      <p>Eu talvez não fale isso tanto quanto deveria, mas você se tornou uma das partes mais importantes da minha vida. Você está nos meus pensamentos quando eu acordo, nas pequenas coisas que acontecem durante o dia e até nos momentos mais aleatórios. De alguma forma, você sempre encontra um jeito de aparecer na minha mente e deixar meu dia melhor.</p>
+      <p>Às vezes eu pareço meio fechado ou não demonstro tudo o que sinto da melhor forma. Nem sempre consigo transformar em palavras o que passa aqui dentro. Mas queria que você soubesse que isso nunca significou falta de sentimento. Muito pelo contrário. O que eu sinto por você é tão verdadeiro que, às vezes, parece impossível explicar.</p>
+      <p>Eu amo o seu jeito, suas manias, suas brincadeiras, suas implicâncias e até aqueles momentos em que você acha que está sendo chata, mas só consegue me fazer gostar ainda mais de você.</p>
+      <p>E se eu pudesse escolher uma coisa para ouvir todos os dias, seria a sua risada. Ela é linda, leve e contagiante.</p>
+      <p>Obrigado por cada momento. Eu escolho você todos os dias. ❤️</p>
+      <p>Eu te amo mais do que consigo colocar em palavras, Yasmin. 💖</p>
+      <p>Feliz Dia dos Namorados 💞</p>
+      <p class="beginning">Nosso começo: 26/02/2025 💖</p>
+      <div class="counter" id="counter" aria-live="polite"></div>
+    </div>
+  </article>
+
+  <iframe id="spotifyPlayer" class="music" title="Música especial" src="https://open.spotify.com/embed/track/1De425SCFJULIHbcmeebUw" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const container = document.getElementById('container');
+    const counter = document.getElementById('counter');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      setTimeout(() => {
+        container.classList.add('hidden');
+        letter.classList.add('show');
+        letter.setAttribute('aria-hidden', 'false');
+      }, 700);
+    });
+
+    function updateCounter() {
+      const start = new Date(2025, 1, 26);
+      const now = new Date();
+      let days = Math.max(0, Math.floor((now - start) / 86400000));
+      const years = Math.floor(days / 365);
+      days -= years * 365;
+      const months = Math.floor(days / 30);
+      days -= months * 30;
+      counter.textContent = `❤️ Juntos há ${years} ano(s), ${months} mês(es) e ${days} dia(s) ❤️`;
+    }
+    updateCounter();
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = ['❤️','💖','💕'][Math.floor(Math.random() * 3)];
+      heart.style.left = `${Math.random() * 100}vw`;
+      heart.style.fontSize = `${14 + Math.random() * 16}px`;
+      heart.style.animationDuration = `${4 + Math.random() * 4}s`;
+      heart.style.setProperty('--drift', `${-60 + Math.random() * 120}px`);
+      document.body.appendChild(heart);
+      heart.addEventListener('animationend', () => heart.remove());
+    }
+    setInterval(createHeart, 650);
+  </script>
+</body>
+</html>
